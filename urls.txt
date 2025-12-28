@@ -1,0 +1,46 @@
+Base URL (local): http://localhost:3000
+
+Public Pages:
+- GET /                      -> http://localhost:3000/
+- GET /login                 -> http://localhost:3000/login
+- GET /register              -> http://localhost:3000/register
+- GET /destination/:id       -> http://localhost:3000/destination/:id
+- GET /dashboard             -> http://localhost:3000/dashboard
+- GET /support               -> http://localhost:3000/support
+
+API Endpoints:
+Auth:
+- POST /api/register         -> http://localhost:3000/api/register
+- POST /api/login            -> http://localhost:3000/api/login
+
+Destinations:
+- GET  /api/destinations     -> http://localhost:3000/api/destinations
+- GET  /api/destinations/:id -> http://localhost:3000/api/destinations/:id
+
+Bookings (requires auth):
+- POST /api/bookings         -> http://localhost:3000/api/bookings
+- GET  /api/bookings         -> http://localhost:3000/api/bookings
+- PUT  /api/bookings/:id     -> http://localhost:3000/api/bookings/:id
+- GET  /api/admin/bookings   -> http://localhost:3000/api/admin/bookings
+
+Reviews:
+- GET  /api/reviews/admin/all            -> http://localhost:3000/api/reviews/admin/all
+- GET  /api/reviews/stats/:destinationId -> http://localhost:3000/api/reviews/stats/:destinationId
+- POST /api/reviews/:destinationId       -> http://localhost:3000/api/reviews/:destinationId
+- GET  /api/reviews/:destinationId       -> http://localhost:3000/api/reviews/:destinationId
+
+Chat (requires auth):
+- GET  /api/chat/by-email/:email -> http://localhost:3000/api/chat/by-email/:email
+- GET  /api/chat/recent          -> http://localhost:3000/api/chat/recent
+- GET  /api/chat/:userId         -> http://localhost:3000/api/chat/:userId
+
+Support (requires auth):
+- GET  /api/support/start        -> http://localhost:3000/api/support/start
+- GET  /api/support/agents       -> http://localhost:3000/api/support/agents
+- GET  /api/support/conversations (support agent only) -> http://localhost:3000/api/support/conversations
+
+Health:
+- GET  /health/redis             -> http://localhost:3000/health/redis
+
+Socket.IO:
+- WS  /socket.io                 -> Connect via Socket.IO client to http://localhost:3000 (default path /socket.io).

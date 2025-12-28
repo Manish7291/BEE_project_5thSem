@@ -1,0 +1,153 @@
+<% layout('layout') %>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="destination-detail">
+      <div class="position-relative mb-4">
+        <img src="<%= destination.image %>" alt="<%= destination.name %>" class="img-fluid w-100" style="height: 400px; object-fit: cover;" />
+        <div class="position-absolute top-0 end-0 m-3">
+          <span class="badge bg-primary fs-6 px-3 py-2"><%= destination.category %></span>
+        </div>
+        <div class="position-absolute bottom-0 start-0 m-3">
+          <span class="price-tag fs-4"><%= destination.price %></span>
+        </div>
+      </div>
+      
+      <div class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h1 class="mb-0"><%= destination.name %></h1>
+          <div class="rating fs-5">
+            <i class="fas fa-star text-warning"></i> <%= destination.rating %>/5
+          </div>
+        </div>
+        
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <p class="mb-2"><i class="fas fa-clock text-primary me-2"></i><strong>Duration:</strong> <%= destination.duration %></p>
+          </div>
+          <div class="col-md-6">
+            <p class="mb-2"><i class="fas fa-tag text-primary me-2"></i><strong>Price:</strong> <%= destination.price %></p>
+          </div>
+        </div>
+        
+        <p class="lead"><%= destination.description %></p>
+        
+        <h4 class="mb-3"><i class="fas fa-star text-warning me-2"></i>Highlights</h4>
+        <div class="row">
+          <% destination.highlights.forEach(highlight => { %>
+            <div class="col-md-6 mb-2">
+              <span class="highlight-item">
+                <i class="fas fa-check text-success me-2"></i><%= highlight %>
+              </span>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="col-md-4">
+    <!-- Booking Card -->
+    <div class="card mb-4">
+      <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Book This Trip</h5>
+      </div>
+      <div class="card-body">
+        <form id="quickBookingForm" data-destination="<%= destination.id %>">
+          <div class="mb-3">
+            <label class="form-label">Travel Date</label>
+            <input type="date" name="date" class="form-control" required 
+                   min="<%= new Date().toISOString().split('T')[0] %>">
+          </div>
+          <button type="submit" class="btn btn-success w-100">
+            <i class="fas fa-plane me-2"></i>Book Now - <%= destination.price %>
+          </button>
+          <small class="text-muted d-block mt-2">*Login required to book</small>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Trip Info Card -->
+    <div class="card mb-4">
+      <div class="card-header">
+        <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>Trip Information</h6>
+      </div>
+      <div class="card-body">
+        <ul class="list-unstyled">
+          <li><i class="fas fa-users text-primary me-2"></i>Group Size: 2-15 people</li>
+          <li><i class="fas fa-language text-primary me-2"></i>Languages: English, Local</li>
+          <li><i class="fas fa-utensils text-primary me-2"></i>Meals: Breakfast included</li>
+          <li><i class="fas fa-bed text-primary me-2"></i>Accommodation: 4-star hotels</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Reviews Section -->
+<div class="row mt-5">
+  <div class="col-12">
+    <h3 class="mb-4"><i class="fas fa-comments text-primary me-2"></i>Reviews & Experiences</h3>
+    
+    <!-- Add Review Form -->
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5 class="mb-0">Share Your Experience</h5>
+      </div>
+      <div class="card-body">
+        <form id="reviewForm" data-destination="<%= destination.id %>">
+          <div class="row">
+            <div class="col-md-3 mb-3">
+              <label class="form-label">Rating</label>
+              <select name="rating" class="form-select" required>
+                <option value="">Rate this destination</option>
+                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                <option value="4">⭐⭐⭐⭐ Very Good</option>
+                <option value="3">⭐⭐⭐ Good</option>
+                <option value="2">⭐⭐ Fair</option>
+                <option value="1">⭐ Poor</option>
+              </select>
+            </div>
+            <div class="col-md-9 mb-3">
+              <label class="form-label">Your Review</label>
+              <textarea name="comment" class="form-control" rows="3" 
+                        placeholder="Tell us about your experience..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-paper-plane me-2"></i>Submit Review
+          </button>
+          <small class="text-muted ms-3">*Login required to post reviews</small>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Reviews List -->
+    <div id="reviewsContainer">
+      <% if (reviews.length === 0) { %>
+        <div class="text-center py-4">
+          <i class="fas fa-comments fa-3x text-muted mb-3"></i>
+          <p class="text-muted">No reviews yet. Be the first to share your experience!</p>
+        </div>
+      <% } else { %>
+        <% reviews.forEach(review => { %>
+          <div class="review-card">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div class="rating">
+                <% for(let i = 1; i <= 5; i++) { %>
+                  <i class="fas fa-star <%= i <= review.rating ? 'text-warning' : 'text-muted' %>"></i>
+                <% } %>
+                <span class="ms-2"><%= review.rating %>/5</span>
+              </div>
+              <small class="text-muted">
+                <i class="fas fa-calendar me-1"></i>
+                <%= new Date(review.createdAt).toLocaleDateString() %>
+              </small>
+            </div>
+            <p class="mb-0">"<%= review.comment %>"</p>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+  </div>
+</div>

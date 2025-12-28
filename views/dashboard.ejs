@@ -1,0 +1,250 @@
+<% layout('layout') %>
+
+<div class="row mb-4">
+  <div class="col-12">
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h1><i class="fas fa-tachometer-alt text-primary me-2"></i>My Dashboard</h1>
+        <p class="text-muted">Manage your bookings and explore new destinations</p>
+      </div>
+      <div>
+        <span class="badge bg-success fs-6 px-3 py-2" id="userWelcome">Welcome back!</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Stats -->
+<div class="row mb-5">
+  <div class="col-md-3">
+    <div class="stats-card">
+      <span class="stats-number" id="totalBookings">0</span>
+      <span><i class="fas fa-plane me-1"></i>Total Trips</span>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stats-card">
+      <span class="stats-number" id="upcomingTrips">0</span>
+      <span><i class="fas fa-calendar me-1"></i>Upcoming</span>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stats-card">
+      <span class="stats-number">4.8</span>
+      <span><i class="fas fa-star me-1"></i>Avg Rating</span>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stats-card">
+      <span class="stats-number">24/7</span>
+      <span><i class="fas fa-headset me-1"></i>Support</span>
+    </div>
+  </div>
+</div>
+
+<!-- Chat Panel -->
+<div class="row">
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-comments me-2"></i>Direct Messages</span>
+        <small class="text-muted">Prefer email; User ID also works</small>
+      </div>
+      <div class="card-body">
+        <div class="mb-2 small text-muted">
+          Your User ID: <code id="currentUserId">Loading...</code>
+          <button class="btn btn-sm btn-outline-secondary ms-2" id="copyUserIdBtn" type="button" title="Copy User ID">
+            <i class="fas fa-copy"></i>
+          </button>
+        </div>
+        <div class="input-group mb-2">
+          <input id="chatToUserId" class="form-control" placeholder="Recipient Email or User ID" />
+          <button id="chatLoadBtn" class="btn btn-outline-primary" type="button">
+            <i class="fas fa-comments me-1"></i>Start Chat
+          </button>
+        </div>
+        <div class="form-text mb-3">Type their email and click Start Chat.</div>
+        <div class="small text-muted mb-2">Chatting with: <strong id="chatWithLabel">None</strong></div>
+        <ul id="chatMessages" class="list-unstyled chat-messages border rounded p-3 mb-3 bg-light"></ul>
+        <form id="chatForm" class="d-flex gap-2">
+          <input id="chatInput" class="form-control" placeholder="Type a message..." />
+          <button class="btn btn-primary" type="submit"><i class="fas fa-paper-plane me-1"></i>Send</button>
+        </form>
+        <small class="text-muted d-block mt-2">Tip: Open two browsers, login with two users, paste the other user's ID and start messaging.</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-user-friends me-2"></i>Recent Chats</span>
+        <button class="btn btn-outline-primary btn-sm" id="refreshRecentBtn" type="button"><i class="fas fa-sync-alt me-1"></i>Refresh</button>
+      </div>
+      <div class="card-body">
+        <ul id="recentChats" class="list-group"></ul>
+        <div id="recentEmpty" class="text-muted small mt-2" style="display:none;">No recent conversations yet.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Support Chat Panel -->
+<div class="row mt-4">
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-headset me-2"></i>Customer Support</span>
+        <button class="btn btn-outline-success btn-sm" id="startSupportBtn" type="button">
+          <i class="fas fa-life-ring me-1"></i>Start Support Chat
+        </button>
+      </div>
+      <div class="card-body">
+        <div class="small text-muted mb-2">Connected agent: <strong id="supportAgentLabel">None</strong></div>
+        <ul id="supportMessages" class="list-unstyled chat-messages border rounded p-3 mb-3 bg-light" style="min-height:160px"></ul>
+        <form id="supportForm" class="d-flex gap-2">
+          <input id="supportInput" class="form-control" placeholder="Type a message for support..." disabled />
+          <button class="btn btn-success" type="submit" disabled id="supportSendBtn"><i class="fas fa-paper-plane me-1"></i>Send</button>
+        </form>
+        <small class="text-muted d-block mt-2">One-to-one live help with an available agent.</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <!-- My Bookings -->
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0"><i class="fas fa-list text-primary me-2"></i>My Bookings</h4>
+        <button class="btn btn-outline-primary btn-sm" onclick="loadBookings()">
+          <i class="fas fa-sync-alt me-1"></i>Refresh
+        </button>
+      </div>
+      <div class="card-body">
+        <div id="bookingsContainer">
+          <div class="loading">
+            <i class="fas fa-spinner fa-spin fa-2x"></i>
+            <p>Loading your bookings...</p>
+          </div>
+        </div>
+        
+        <!-- Bookings Table -->
+        <div class="table-responsive d-none" id="bookingsTableContainer">
+          <table class="table table-hover" id="bookingsTable">
+            <thead>
+              <tr>
+                <th><i class="fas fa-hashtag me-1"></i>#</th>
+                <th><i class="fas fa-map-marker-alt me-1"></i>Destination</th>
+                <th><i class="fas fa-calendar me-1"></i>Travel Date</th>
+                <th><i class="fas fa-clock me-1"></i>Booked On</th>
+                <th><i class="fas fa-info me-1"></i>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        
+        <!-- Empty State -->
+        <div class="text-center py-4 d-none" id="emptyBookings">
+          <i class="fas fa-suitcase fa-3x text-muted mb-3"></i>
+          <h5>No bookings yet</h5>
+          <p class="text-muted">Start exploring and book your first adventure!</p>
+          <a href="/" class="btn btn-primary">
+            <i class="fas fa-search me-1"></i>Browse Destinations
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Quick Booking -->
+  <div class="col-md-4">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-plus text-success me-2"></i>Quick Booking</h5>
+      </div>
+      <div class="card-body">
+        <form id="bookingForm">
+          <div class="mb-3">
+            <label class="form-label">
+              <i class="fas fa-map-marker-alt text-primary me-1"></i>Destination
+            </label>
+            <select name="destinationId" class="form-select" required>
+              <option value="">Choose destination...</option>
+              <option value="dest1">Paris, France</option>
+              <option value="dest2">Tokyo, Japan</option>
+              <option value="dest3">Bali, Indonesia</option>
+              <option value="dest4">New York City, USA</option>
+              <option value="dest5">Santorini, Greece</option>
+              <option value="dest6">Dubai, UAE</option>
+            </select>
+          </div>
+          
+          <div class="mb-3">
+            <label class="form-label">
+              <i class="fas fa-calendar text-primary me-1"></i>Travel Date
+            </label>
+            <input type="date" name="date" class="form-control" required 
+                   min="<%= new Date().toISOString().split('T')[0] %>">
+          </div>
+          
+          <div class="d-grid">
+            <button type="submit" class="btn btn-success">
+              <i class="fas fa-plane me-2"></i>Book Now
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Account Info -->
+    <div class="card mt-4">
+      <div class="card-header">
+        <h6 class="mb-0"><i class="fas fa-user text-info me-2"></i>Account Info</h6>
+      </div>
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" 
+               style="width: 50px; height: 50px;">
+            <i class="fas fa-user text-white"></i>
+          </div>
+          <div>
+            <h6 class="mb-0" id="userName">Loading...</h6>
+            <small class="text-muted" id="userEmail">Loading...</small>
+            <div class="mt-2">
+              <button class="btn btn-sm btn-outline-secondary" id="copyUserEmailBtn" type="button">
+                <i class="fas fa-copy me-1"></i>Copy Email
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="d-grid">
+          <button class="btn btn-outline-danger btn-sm" onclick="logout()">
+            <i class="fas fa-sign-out-alt me-1"></i>Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row mt-4">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-history text-warning me-2"></i>Recent Activity</h5>
+      </div>
+      <div class="card-body">
+        <div class="timeline" id="recentActivity">
+          <div class="text-center text-muted">
+            <i class="fas fa-clock fa-2x mb-2"></i>
+            <p>Your recent activity will appear here</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

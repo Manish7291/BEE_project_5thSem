@@ -1,0 +1,126 @@
+<% layout('layout') %>
+
+<!-- Hero Section -->
+<div class="hero-section">
+  <h1><i class="fas fa-plane me-3"></i>Discover Amazing Destinations</h1>
+  <p class="lead">Explore the world's most beautiful places with our curated travel experiences</p>
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="input-group input-group-lg">
+        <input type="text" class="form-control" placeholder="Search destinations..." id="searchInput">
+        <button class="btn btn-primary" type="button" onclick="searchDestinations()">
+          <i class="fas fa-search"></i> Search
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stats Section -->
+<div class="row mb-5">
+  <div class="col-md-3">
+    <div class="stats-card">
+      <span class="stats-number">6</span>
+      <span>Destinations</span>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stats-card">
+      <span class="stats-number">1000+</span>
+      <span>Happy Travelers</span>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stats-card">
+      <span class="stats-number">24/7</span>
+      <span>Support</span>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="stats-card">
+      <span class="stats-number">4.8</span>
+      <span>Average Rating</span>
+    </div>
+  </div>
+</div>
+
+<!-- Filter Section -->
+<div class="row mb-4">
+  <div class="col-md-12">
+    <div class="d-flex justify-content-center flex-wrap gap-2">
+      <button class="btn btn-outline-primary btn-sm filter-btn active" data-category="all">
+        <i class="fas fa-globe me-1"></i>All Destinations
+      </button>
+      <button class="btn btn-outline-primary btn-sm filter-btn" data-category="Beach">
+        <i class="fas fa-umbrella-beach me-1"></i>Beach
+      </button>
+      <button class="btn btn-outline-primary btn-sm filter-btn" data-category="Cultural">
+        <i class="fas fa-monument me-1"></i>Cultural
+      </button>
+      <button class="btn btn-outline-primary btn-sm filter-btn" data-category="Adventure">
+        <i class="fas fa-mountain me-1"></i>Adventure
+      </button>
+      <button class="btn btn-outline-primary btn-sm filter-btn" data-category="Urban">
+        <i class="fas fa-city me-1"></i>Urban
+      </button>
+      <button class="btn btn-outline-primary btn-sm filter-btn" data-category="Luxury">
+        <i class="fas fa-gem me-1"></i>Luxury
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Destinations Grid -->
+<h2 class="mb-4 text-center">Featured Destinations</h2>
+<div class="row g-4" id="destinationsContainer">
+  <% destinations.forEach(d => { %>
+    <div class="col-md-4 destination-card" data-category="<%= d.category %>">
+      <div class="card h-100">
+        <div class="position-relative">
+          <img src="<%= d.image %>" class="card-img-top" alt="<%= d.name %>">
+          <div class="position-absolute top-0 end-0 m-2">
+            <span class="badge bg-primary badge-category"><%= d.category %></span>
+          </div>
+          <div class="position-absolute bottom-0 start-0 m-2">
+            <span class="price-tag"><%= d.price %></span>
+          </div>
+        </div>
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="card-title mb-0"><%= d.name %></h5>
+            <div class="rating">
+              <i class="fas fa-star"></i> <%= d.rating %>
+            </div>
+          </div>
+          <p class="card-text text-muted small mb-2">
+            <i class="fas fa-clock me-1"></i><%= d.duration %>
+          </p>
+          <p class="card-text"><%= d.description.substring(0, 120) %>...</p>
+          <div class="mb-3">
+            <small class="text-muted">Highlights:</small>
+            <div class="mt-1">
+              <% d.highlights.slice(0, 3).forEach(highlight => { %>
+                <span class="badge bg-light text-dark me-1 mb-1"><%= highlight %></span>
+              <% }) %>
+            </div>
+          </div>
+          <a href="/destination/<%= d.id %>" class="btn btn-primary mt-auto">
+            <i class="fas fa-eye me-1"></i>View Details
+          </a>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<!-- Call to Action -->
+<div class="text-center mt-5 py-5">
+  <h3>Ready to Start Your Adventure?</h3>
+  <p class="lead">Join thousands of happy travelers who have discovered amazing destinations with us.</p>
+  <a href="/register" class="btn btn-success btn-lg me-3">
+    <i class="fas fa-user-plus me-2"></i>Get Started
+  </a>
+  <a href="/login" class="btn btn-outline-primary btn-lg">
+    <i class="fas fa-sign-in-alt me-2"></i>Login
+  </a>
+</div>
